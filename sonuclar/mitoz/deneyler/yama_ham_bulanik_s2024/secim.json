@@ -1,0 +1,18 @@
+{
+  "deney": "yama_ham_bulanik",
+  "tohum": 2024,
+  "esik": 0.7,
+  "w": 0.6,
+  "yaricap": 30,
+  "val": {
+    "tp": 11,
+    "fp": 3,
+    "fn": 8,
+    "p": 0.7857142857142857,
+    "r": 0.5789473684210527,
+    "f1": 0.6666666666666667
+  },
+  "val_map50": null,
+  "val_goruntu": 7,
+  "val_mitoz": 19
+}

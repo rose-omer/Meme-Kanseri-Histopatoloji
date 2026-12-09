@@ -1,0 +1,119 @@
+{
+  "tam_t7": {
+    "watershed": {
+      "parametre": {
+        "t_onplan": 0.5,
+        "isaretci": "mesafe",
+        "t_isaretci": 0.3,
+        "min_alan": 90
+      },
+      "val_dice": 0.8121,
+      "val_aji": 0.6545,
+      "val_pq": 0.6538,
+      "val_dq": 0.8267,
+      "val_sq": 0.7908
+    },
+    "bilesen": {
+      "parametre": {
+        "t_onplan": 0.7,
+        "min_alan": 60
+      },
+      "val_dice": 0.8045,
+      "val_aji": 0.6355,
+      "val_pq": 0.6348,
+      "val_dq": 0.8093,
+      "val_sq": 0.7845
+    }
+  },
+  "tam_t42": {
+    "watershed": {
+      "parametre": {
+        "t_onplan": 0.5,
+        "isaretci": "onplan_sinir",
+        "t_isaretci": 0.8,
+        "min_alan": 120
+      },
+      "val_dice": 0.8065,
+      "val_aji": 0.6464,
+      "val_pq": 0.6508,
+      "val_dq": 0.8239,
+      "val_sq": 0.7899
+    },
+    "bilesen": {
+      "parametre": {
+        "t_onplan": 0.7,
+        "min_alan": 60
+      },
+      "val_dice": 0.8008,
+      "val_aji": 0.6296,
+      "val_pq": 0.6291,
+      "val_dq": 0.8008,
+      "val_sq": 0.7856
+    }
+  },
+  "tam_t2024": {
+    "watershed": {
+      "parametre": {
+        "t_onplan": 0.6,
+        "isaretci": "onplan_sinir",
+        "t_isaretci": 0.8,
+        "min_alan": 90
+      },
+      "val_dice": 0.8116,
+      "val_aji": 0.6537,
+      "val_pq": 0.6524,
+      "val_dq": 0.824,
+      "val_sq": 0.7917
+    },
+    "bilesen": {
+      "parametre": {
+        "t_onplan": 0.8,
+        "min_alan": 60
+      },
+      "val_dice": 0.8037,
+      "val_aji": 0.6329,
+      "val_pq": 0.628,
+      "val_dq": 0.8031,
+      "val_sq": 0.782
+    }
+  },
+  "onplan_t7": {
+    "bilesen": {
+      "parametre": {
+        "t_onplan": 0.6,
+        "min_alan": 60
+      },
+      "val_dice": 0.8075,
+      "val_aji": 0.6296,
+      "val_pq": 0.6295,
+      "val_dq": 0.8025,
+      "val_sq": 0.7845
+    }
+  },
+  "onplan_t42": {
+    "bilesen": {
+      "parametre": {
+        "t_onplan": 0.6,
+        "min_alan": 120
+      },
+      "val_dice": 0.8049,
+      "val_aji": 0.6329,
+      "val_pq": 0.6378,
+      "val_dq": 0.8135,
+      "val_sq": 0.7841
+    }
+  },
+  "onplan_t2024": {
+    "bilesen": {
+      "parametre": {
+        "t_onplan": 0.7,
+        "min_alan": 0
+      },
+      "val_dice": 0.8025,
+      "val_aji": 0.6338,
+      "val_pq": 0.6134,
+      "val_dq": 0.7794,
+      "val_sq": 0.787
+    }
+  }
+}

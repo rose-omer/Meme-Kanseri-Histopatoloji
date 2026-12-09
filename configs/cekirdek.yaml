@@ -1,0 +1,82 @@
+# NuSeC çekirdek segmentasyonu ayarları.
+# Göreli yollar depo köküne göre çözülür.
+
+# Veri kökü. NUSEC_VERI_KOKU ortam değişkeni bu değeri geçer.
+veri_koku: "veri/Ankara University Datasets/NuSeC"
+klasorler:
+  train_goruntu: "train nuclei"
+  train_maske: "mask of train nuclei"
+  test_goruntu: "test nuclei"
+  test_maske: "mask of test nuclei"
+
+calisma_dizini: "calismalar/cekirdek"  # ağırlıklar, olasılık önbelleği (git dışı)
+sonuc_dizini: "sonuclar/cekirdek"       # küçük csv/json/md/png (depoya girer)
+gpu_kilidi: "calismalar/gpu.lock"   # aynı makinedeki eğitimler için kilit klasörü (git dışı)
+
+ayrim:
+  val_sayisi: 15  # resmî train'den görüntü bazlı doğrulama
+  tohum: 42
+
+hedef:
+  sinir_kalinlik: 2  # örnek içi sınır bandı (piksel)
+
+model:
+  encoder: "resnet34"
+  agirliklar: "imagenet"
+
+egitim:
+  yama: 512
+  batch: 8
+  iterasyon: 3000
+  lr: 0.0003
+  agirlik_curume: 0.0001
+  val_her: 250          # bu kadar iterasyonda bir val AJI ölçülür, en iyisi saklanır
+  mesafe_agirlik: 2.0   # mesafe haritası MSE kaybının ağırlığı
+  renk:                 # hafif renk artırması (yalnız görüntüye)
+    parlaklik: 0.08
+    kontrast: 0.10
+    kanal_kazanc: 0.05
+  tohumlar: [42, 7, 2024]
+
+kaynak_kapisi:
+  bos_vram_gb: 7.0
+  bos_ram_gb_baslangic: 8.0
+  bos_ram_gb_durdur: 5.0
+  kilit_bekleme_sn: 60
+
+cikarim:
+  pencere: 512
+  adim: 256   # %50 bindirme; birleştirmede Gauss ağırlığı
+
+# Eğitim sırasında model seçimi için sabit son işlem (val AJI bununla ölçülür).
+varsayilan_sonislem:
+  watershed: {t_onplan: 0.5, isaretci: "mesafe", t_isaretci: 0.5, min_alan: 30}
+  bilesen: {t_onplan: 0.5, min_alan: 30}
+
+# Son işlem ızgarası: yalnız val'de taranır.
+izgara:
+  watershed:
+    t_onplan: [0.4, 0.5, 0.6]
+    isaretci: ["mesafe", "onplan_sinir"]
+    t_isaretci: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+    min_alan: [0, 30, 60, 90, 120]
+  bilesen:
+    t_onplan: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+    min_alan: [0, 30, 60, 90, 120]
+
+# Kullanıcının eski defterindeki ölçüm (yalnız ablation için taklit edilir).
+eski_protokol:
+  yama: 256
+  bos_esik: 10      # defterde np.sum(maske) > 10 olan yamalar tutuluyordu
+  t_onplan: 0.5
+  watershed: {kucuk_nesne: 40, erozyon: 2, tepe_mesafe: 5}
+
+# Deneyler: her biri tek değişkenle ana deneyden ayrılır.
+deneyler:
+  tam:      # ön plan + sınır + mesafe; watershed
+    kanallar: ["onplan", "sinir", "mesafe"]
+    sonislem: "watershed"
+  onplan:   # yalnız ikili ön plan; bağlı bileşen
+    kanallar: ["onplan"]
+    sonislem: "bilesen"
+ana_deney: "tam"

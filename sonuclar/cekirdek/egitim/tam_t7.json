@@ -1,0 +1,26 @@
+{
+  "deney": "tam",
+  "tohum": 7,
+  "iterasyon": 3000,
+  "en_iyi_iterasyon": 1500,
+  "en_iyi_val_aji": 0.6515,
+  "egitim_suresi_dk": 5.4,
+  "en_yuksek_vram_gb": 3.31,
+  "val_adlari": [
+    "train/00",
+    "train/04",
+    "train/18",
+    "train/21",
+    "train/24",
+    "train/26",
+    "train/29",
+    "train/33",
+    "train/40",
+    "train/42",
+    "train/50",
+    "train/55",
+    "train/56",
+    "train/61",
+    "train/68"
+  ]
+}

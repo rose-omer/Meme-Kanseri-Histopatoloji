@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+veri/
+data/
+calismalar/
+runs/
+*.pt
+*.pth
+*.onnx
+.ruff_cache/
+.pytest_cache/

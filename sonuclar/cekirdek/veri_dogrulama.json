@@ -1,0 +1,63 @@
+{
+  "veri_koku": "veri/Ankara University Datasets/NuSeC",
+  "kumeler": {
+    "train": {
+      "goruntu": 60,
+      "boyutlar": [
+        "1024x1024"
+      ],
+      "ornek_toplam": 17880,
+      "ornek_goruntu_basina_ort": 298.0,
+      "ornek_min": 119,
+      "ornek_max": 489,
+      "onplan_orani_ort": 0.208,
+      "ikili_baglanti_ile_kaybolan_ornek_orani": 0.013
+    },
+    "val": {
+      "goruntu": 15,
+      "boyutlar": [
+        "1024x1024"
+      ],
+      "ornek_toplam": 4307,
+      "ornek_goruntu_basina_ort": 287.1,
+      "ornek_min": 121,
+      "ornek_max": 512,
+      "onplan_orani_ort": 0.205,
+      "ikili_baglanti_ile_kaybolan_ornek_orani": 0.011
+    },
+    "test": {
+      "goruntu": 25,
+      "boyutlar": [
+        "1024x1024"
+      ],
+      "ornek_toplam": 7407,
+      "ornek_goruntu_basina_ort": 296.3,
+      "ornek_min": 161,
+      "ornek_max": 439,
+      "onplan_orani_ort": 0.215,
+      "ikili_baglanti_ile_kaybolan_ornek_orani": 0.014
+    }
+  },
+  "tur": {
+    "goruntu": "uint8",
+    "maske_dosya": "float32"
+  },
+  "sizinti_denetimi": "geçti (ad ve piksel özeti kesişimi yok)",
+  "val_adlari": [
+    "train/00",
+    "train/04",
+    "train/18",
+    "train/21",
+    "train/24",
+    "train/26",
+    "train/29",
+    "train/33",
+    "train/40",
+    "train/42",
+    "train/50",
+    "train/55",
+    "train/56",
+    "train/61",
+    "train/68"
+  ]
+}

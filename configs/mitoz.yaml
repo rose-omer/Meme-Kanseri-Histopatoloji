@@ -1,0 +1,76 @@
+# MiDeSeC mitoz tespiti ayarları.
+# Göreli yollar depo köküne göre çözülür.
+
+# Veri kökü. MIDESEC_VERI_KOKU ortam değişkeni bu değeri geçer.
+veri_koku: "veri/Ankara University Datasets/MiDeSeC"
+train_klasoru: "train images"
+test_klasoru: "test images"
+# .bmp kayıpsız; .jpg aynı görüntünün kayıplı kopyası (piksel farkı ort. ~2,2 gri düzey).
+goruntu_uzantisi: ".bmp"
+
+calisma_dizini: "calismalar/mitoz"   # veri setleri, ağırlıklar, tahmin önbelleği (git dışı)
+sonuc_dizini: "sonuclar/mitoz"        # küçük csv/json/png (depoya girer)
+
+ayrim:
+  val_sayisi: 7   # resmî train'den görüntü bazlı doğrulama
+  tohum: 42
+
+etiket:
+  pad: 4             # kontur min/max kutusuna her yandan eklenen piksel
+  en_kucuk_kenar: 24 # kutu kenarı bundan küçükse merkez etrafında büyütülür
+
+yama:
+  boyut: 640
+  bindirme: 0.25     # adım = 480 px; 1024 px kenarda konumlar 0 ve 384
+  bos_oran: 0.5      # train'de mitozsuz yamaların tutulan oranı
+  bos_tohum: 0       # boş yama seçimi her eğitim tohumunda aynı kalsın
+  en_az_gorunurluk: 0.5  # kırpılan kutunun özgün alana oranı bundan azsa etiket atılır
+
+egitim:
+  model: "yolo11s.pt"
+  epoch: 100
+  patience: 30
+  batch_yama: 16
+  batch_tam: 8
+  imgsz_yama: 640
+  imgsz_tam: 1024
+  workers: 4
+  optimizer: "AdamW"
+  lr0: 0.001
+  flipud: 0.5
+  fliplr: 0.5
+  degrees: 0.0
+  mosaic: 1.0
+  tohumlar: [42, 7, 2024]
+
+kaynak_kapisi:
+  bos_vram_gb: 4.0
+  bos_ram_gb_baslangic: 8.0
+  bos_ram_gb_durdur: 5.0
+
+cikarim:
+  en_dusuk_conf: 0.01   # önbelleğe alınan en düşük güven; eşik sonra seçilir
+  nms_iou: 0.5          # YOLO'nun yama içi NMS eşiği
+  birlestirme_iou: 0.3  # yamalar arası birleştirme
+  birlestirme_yaricap: 12  # merkezleri bundan yakın iki kutu tek tespit sayılır
+
+metrik:
+  # Eşleşme yarıçapı: ortanca mitoz kutusu ~38 px; 30 px yaklaşık bir mitoz çapıdır.
+  # MIDOG kuralı 7,5 µm (0,25 µm/px'te 30 px) ile aynı büyüklükte.
+  yaricap: 30
+  conf_izgara: [0.05, 0.95, 0.01]  # başlangıç, bitiş, adım
+  bootstrap_sayisi: 2000
+  bootstrap_tohum: 0
+
+bulanik:
+  agirlik_izgara: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+# Her deney tek değişkenle ana modelden ayrılır.
+ana_deney: "yama_ham"
+deneyler:
+  yama_ham:      {egitim_turu: yama, renk: ham}
+  tam_ham:       {egitim_turu: tam, renk: ham}
+  yama_reinhard: {egitim_turu: yama, renk: reinhard}
+  yama_macenko:  {egitim_turu: yama, renk: macenko}
+  # Eğitim yok: yama_ham ağırlıkları + bulanık mantık yeniden puanlama.
+  yama_ham_bulanik: {egitim_turu: yama, renk: ham, bulanik: true, agirlik_deneyi: yama_ham}
