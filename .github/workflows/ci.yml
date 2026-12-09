@@ -27,7 +27,7 @@ jobs:
         with:
           version: "0.13.9"
           enable-cache: true
-      - name: Ortam (Linux: CPU torch, uv.lock)
+      - name: "Ortam (Linux: CPU torch, uv.lock)"
         run: uv sync --locked --python 3.12
       - name: Testler (GPU, veri ve eğitim yok)
         run: uv run pytest -q
